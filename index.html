@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101712">
+  <meta name="description" content="Plan de entrenamiento de 30 días con fuerza, bandas elásticas, pesa de 10 kg y bicicleta MTB.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>Mi Entrenador 30D</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-icon">30</div><div><b>MI ENTRENADOR</b><small>PLAN PERSONAL · 30 DÍAS</small></div></div>
+  <button class="icon-btn" id="installBtn" hidden aria-label="Instalar aplicación">＋</button>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">TU OBJETIVO · BAJAR GRASA Y TONIFICAR</div>
+    <h1>Entrena a tu<br><span>propio ritmo.</span></h1>
+    <p>Fuerza, movilidad y MTB. Un día a la vez.</p>
+    <div class="hero-stats">
+      <div><strong id="doneCount">0</strong><small>sesiones listas</small></div>
+      <div><strong>30</strong><small>días de plan</small></div>
+      <div><strong>2 h</strong><small>MTB / semana</small></div>
+    </div>
+  </section>
+
+  <nav class="tabs" aria-label="Secciones">
+    <button class="tab active" data-tab="today">Hoy</button>
+    <button class="tab" data-tab="plan">Plan</button>
+    <button class="tab" data-tab="progress">Progreso</button>
+  </nav>
+
+  <section id="today" class="panel active">
+    <div class="section-head"><div><div class="eyebrow">TU PRÓXIMA SESIÓN</div><h2 id="todayTitle">Entrenamiento</h2></div><span class="pill" id="todayDuration">35 MIN</span></div>
+    <div class="day-switch"><button id="prevDay" class="round">‹</button><div><b id="todayDay">DÍA 1 · LUNES</b><small id="todayDesc">Pecho, hombros y tríceps</small></div><button id="nextDay" class="round">›</button></div>
+    <div id="exerciseList" class="exercise-list"></div>
+    <div class="complete-row"><button class="primary" id="completeDay">Marcar sesión como completada</button></div>
+  </section>
+
+  <section id="plan" class="panel">
+    <div class="section-head"><div><div class="eyebrow">CALENDARIO</div><h2>Tu plan de 30 días</h2></div></div>
+    <p class="muted">El ciclo semanal se repite durante cuatro semanas, con progresión gradual.</p>
+    <div id="calendar" class="calendar"></div>
+    <div class="note">Semana 1: adaptación · Semana 2: 2–3 series · Semana 3: hasta 3 series · Semana 4: consolidación.</div>
+  </section>
+
+  <section id="progress" class="panel">
+    <div class="section-head"><div><div class="eyebrow">CONSTANCIA</div><h2>Tu progreso</h2></div></div>
+    <div class="progress-card"><div class="progress-top"><span>Sesiones completadas</span><b id="progressPct">0%</b></div><div class="bar"><i id="progressBar"></i></div><small id="progressText">0 de 30 días registrados</small></div>
+    <div class="two-fields">
+      <label>Peso inicial (kg)<input id="weightStart" type="number" step="0.1" placeholder="Ej. 85"></label>
+      <label>Peso actual (kg)<input id="weightNow" type="number" step="0.1" placeholder="Ej. 84"></label>
+      <label>Cintura inicial (cm)<input id="waistStart" type="number" step="0.1" placeholder="Ej. 100"></label>
+      <label>Cintura actual (cm)<input id="waistNow" type="number" step="0.1" placeholder="Ej. 98"></label>
+    </div>
+    <button class="secondary full" id="saveMeasures">Guardar medidas</button>
+    <div class="section-head subhead"><div><div class="eyebrow">REGISTRO MTB</div><h2>Salidas en bicicleta</h2></div></div>
+    <div class="two-fields">
+      <label>Fecha<input id="rideDate" type="date"></label>
+      <label>Duración (min)<input id="rideDuration" type="number" min="1" value="60"></label>
+      <label>Distancia (km)<input id="rideDistance" type="number" min="0" step="0.1" placeholder="Opcional"></label>
+      <label>Esfuerzo<select id="rideEffort"><option>Suave</option><option selected>Moderado</option><option>Exigente</option></select></label>
+    </div>
+    <button class="primary full" id="saveRide">Guardar salida MTB</button>
+    <div id="rideLog" class="ride-log"></div>
+    <div class="section-head subhead"><div><div class="eyebrow">RESUMEN</div><h2>Balance del mes</h2></div></div>
+    <div class="metric-grid">
+      <div class="metric"><b id="metricSessions">0</b><small>sesiones</small></div>
+      <div class="metric"><b id="metricRides">0</b><small>salidas MTB</small></div>
+      <div class="metric"><b id="metricKm">0</b><small>km registrados</small></div>
+    </div>
+    <button class="secondary full" id="exportData">Exportar mi seguimiento (.json)</button>
+  </section>
+</main>
+
+<div id="timer" class="timer hidden" role="dialog" aria-modal="true" aria-label="Temporizador">
+  <div class="timer-box"><button id="closeTimer" class="close">×</button><div class="eyebrow">TEMPORIZADOR</div><h2 id="timerName">Descanso</h2><div class="clock" id="clock">01:00</div><div class="timer-controls"><button class="secondary" id="resetTimer">Reiniciar</button><button class="primary" id="startTimer">Iniciar</button></div><p class="muted">Puedes usarlo para descansos entre series o para controlar el tiempo de plancha.</p></div>
+</div>
+<footer>Mi Entrenador 30D · Entrena con técnica, constancia y recuperación.</footer>
+<script src="app.js"></script>
+</body>
+</html>
